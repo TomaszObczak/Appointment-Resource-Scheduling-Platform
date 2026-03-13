@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #f0f9ff;
+  --color-primary-100: #e0f2fe;
+  --color-primary-200: #bae6fd;
+  --color-primary-300: #7dd3fc;
+  --color-primary-400: #38bdf8;
+  --color-primary-500: #0ea5e9;
+  --color-primary-600: #0284c7;
+  --color-primary-700: #0369a1;
+  --color-primary-800: #075985;
+  --color-primary-900: #0c4a6e;
+  --color-primary-950: #082f49;
+  
+  --color-enterprise-50: #f8fafc;
+  --color-enterprise-100: #f1f5f9;
+  --color-enterprise-200: #e2e8f0;
+  --color-enterprise-300: #cbd5e1;
+  --color-enterprise-400: #94a3b8;
+  --color-enterprise-500: #64748b;
+  --color-enterprise-600: #475569;
+  --color-enterprise-700: #334155;
+  --color-enterprise-800: #1e293b;
+  --color-enterprise-900: #0f172a;
+  --color-enterprise-950: #020617;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #020617;
+    --card: #ffffff;
+    --card-foreground: #020617;
+    --popover: #ffffff;
+    --popover-foreground: #020617;
+    --primary: #0ea5e9;
+    --primary-foreground: #ffffff;
+    --secondary: #f1f5f9;
+    --secondary-foreground: #0f172a;
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+    --accent: #f1f5f9;
+    --accent-foreground: #0f172a;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #0ea5e9;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: #020617;
+    --foreground: #f8fafc;
+    --card: #020617;
+    --card-foreground: #f8fafc;
+    --popover: #020617;
+    --popover-foreground: #f8fafc;
+    --primary: #0ea5e9;
+    --primary-foreground: #ffffff;
+    --secondary: #1e293b;
+    --secondary-foreground: #f8fafc;
+    --muted: #1e293b;
+    --muted-foreground: #94a3b8;
+    --accent: #1e293b;
+    --accent-foreground: #f8fafc;
+    --destructive: #7f1d1d;
+    --destructive-foreground: #f8fafc;
+    --border: #1e293b;
+    --input: #1e293b;
+    --ring: #0ea5e9;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+.glass-panel {
+  @apply bg-white/70 dark:bg-slate-900/70 backdrop-blur-md border border-slate-200 dark:border-slate-800;
+}
+
+.sidebar-item-active {
+  @apply bg-primary-50 text-primary-600 dark:bg-primary-900/20 dark:text-primary-400;
+}
+
+.calendar-container .fc {
+  @apply border-none bg-transparent;
+}
+
+.calendar-container .fc-toolbar-title {
+  @apply text-lg font-semibold text-slate-900 dark:text-slate-100;
+}
+
+.calendar-container .fc-button {
+  @apply !bg-white dark:!bg-slate-800 !border-slate-200 dark:!border-slate-700 !text-slate-700 dark:!text-slate-300 hover:!bg-slate-50 dark:hover:!bg-slate-700 transition-colors !shadow-none;
+}
+
+.calendar-container .fc-button-primary:not(:disabled).fc-button-active, 
+.calendar-container .fc-button-primary:not(:disabled):active {
+  @apply !bg-slate-100 dark:!bg-slate-700 !border-slate-300 dark:!border-slate-600 !text-slate-900 dark:!text-slate-100;
+}
+
+.calendar-container .fc-col-header-cell-cushion {
+  @apply text-slate-500 dark:text-slate-400 text-sm font-medium py-3;
+}
+
+.calendar-container .fc-daygrid-day-number {
+  @apply text-slate-600 dark:text-slate-400 p-2;
+}
